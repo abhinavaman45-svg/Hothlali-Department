@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Login to Hothlali Department.">
+  <title>Login | Hothlali Department</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="navbar-container">
+      <a href="/" class="navbar-logo">
+        <span class="logo-icon">🔥</span>
+        <span class="logo-text">Hothlali</span>
+      </a>
+      <ul class="navbar-nav" id="navMenu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/events.html">Events</a></li>
+        <li><a href="/memories.html">Memories</a></li>
+        <li><a href="/members.html">Members</a></li>
+        <li><a href="/rules.html">Rules</a></li>
+        <div class="mobile-actions"></div>
+      </ul>
+      <div class="navbar-actions"></div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <h1>🔐 <span class="gradient-text">Login</span></h1>
+    <p>Access your dashboard</p>
+  </div>
+
+  <section class="section">
+    <div class="section-container">
+      <div class="form-card">
+        <!-- Login Type Toggle -->
+        <div style="display: flex; gap: var(--space-sm); margin-bottom: var(--space-xl);">
+          <button class="btn btn-primary" id="memberTab" onclick="switchTab('member')" style="flex: 1;">👤 Member</button>
+          <button class="btn btn-secondary" id="adminTab" onclick="switchTab('admin')" style="flex: 1;">🔑 Admin</button>
+        </div>
+
+        <!-- Member Login Form -->
+        <form id="memberLoginForm">
+          <div class="form-group">
+            <label class="form-label" for="memberMobile">Mobile Number</label>
+            <input type="tel" id="memberMobile" class="form-input" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxlength="10" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="memberPassword">Password</label>
+            <input type="password" id="memberPassword" class="form-input" placeholder="Enter your password" required>
+          </div>
+          <div id="memberError" class="form-error" style="display: none; margin-bottom: var(--space-md);"></div>
+          <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;" id="memberLoginBtn">Login as Member</button>
+        </form>
+
+        <!-- Admin Login Form (hidden by default) -->
+        <form id="adminLoginForm" style="display: none;">
+          <div class="form-group">
+            <label class="form-label" for="adminUsername">Username</label>
+            <input type="text" id="adminUsername" class="form-input" placeholder="Admin username" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="adminPassword">Password</label>
+            <input type="password" id="adminPassword" class="form-input" placeholder="Admin password" required>
+          </div>
+          <div id="adminError" class="form-error" style="display: none; margin-bottom: var(--space-md);"></div>
+          <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;" id="adminLoginBtn">Login as Admin</button>
+        </form>
+
+        <p class="text-center text-muted" style="margin-top: var(--space-lg); font-size: 0.85rem;">
+          Not a member yet? <a href="/join.html">Join here</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">🔥 Hothlali Department</div>
+      <p>Made with ❤️ by H-5 Students of LNJPIT College</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

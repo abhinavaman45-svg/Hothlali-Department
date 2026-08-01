@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Join Hothlali Department - Register to become a member.">
+  <title>Join | Hothlali Department</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="navbar-container">
+      <a href="/" class="navbar-logo">
+        <span class="logo-icon">🔥</span>
+        <span class="logo-text">Hothlali</span>
+      </a>
+      <ul class="navbar-nav" id="navMenu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/events.html">Events</a></li>
+        <li><a href="/memories.html">Memories</a></li>
+        <li><a href="/members.html">Members</a></li>
+        <li><a href="/rules.html">Rules</a></li>
+        <div class="mobile-actions"></div>
+      </ul>
+      <div class="navbar-actions"></div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <h1>✨ <span class="gradient-text">Join Us</span></h1>
+    <p>Become a part of the Hothlali Department family</p>
+  </div>
+
+  <section class="section">
+    <div class="section-container">
+      <div class="form-card">
+        <h2>Registration Form</h2>
+        <p class="form-subtitle">Fill in your details below. Your request will be reviewed by the admin.</p>
+
+        <form id="joinForm">
+          <div class="form-group">
+            <label class="form-label" for="name">Full Name *</label>
+            <input type="text" id="name" name="name" class="form-input" placeholder="Enter your full name" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="roomNumber">Room Number *</label>
+            <input type="text" id="roomNumber" name="roomNumber" class="form-input" placeholder="e.g., H5-201" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="branch">Branch *</label>
+            <input type="text" id="branch" name="branch" class="form-input" placeholder="e.g., Computer Science" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="mobileNumber">Mobile Number *</label>
+            <input type="tel" id="mobileNumber" name="mobileNumber" class="form-input" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxlength="10" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password">Password *</label>
+            <input type="password" id="password" name="password" class="form-input" placeholder="Minimum 6 characters" minlength="6" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="confirmPassword">Confirm Password *</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" class="form-input" placeholder="Re-enter your password" minlength="6" required>
+          </div>
+
+          <div id="formError" class="form-error" style="display: none; margin-bottom: var(--space-md);"></div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;" id="submitBtn">
+            ✨ Submit Registration
+          </button>
+        </form>
+
+        <p class="text-center text-muted" style="margin-top: var(--space-lg); font-size: 0.85rem;">
+          Already a member? <a href="/login.html">Login here</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">🔥 Hothlali Department</div>
+      <p>Made with ❤️ by H-5 Students of LNJPIT College</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/join.js"></script>
+</body>
+</html>

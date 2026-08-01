@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage events - Hothlali Department.">
+  <title>Manage Events | Hothlali Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="/admin/dashboard.html" class="logo">🔥 Hothlali</a>
+        <div class="logo-sub">Admin Panel</div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Main</div>
+          <a href="/admin/dashboard.html" class="sidebar-link"><span class="link-icon">📊</span> Dashboard</a>
+          <a href="/admin/manage-requests.html" class="sidebar-link">
+            <span class="link-icon">📥</span> Requests
+            <span class="link-badge" id="pendingBadge" style="display: none;">0</span>
+          </a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Content</div>
+          <a href="/admin/manage-events.html" class="sidebar-link active"><span class="link-icon">📅</span> Events</a>
+          <a href="/admin/manage-memories.html" class="sidebar-link"><span class="link-icon">📸</span> Memories</a>
+          <a href="/admin/manage-members.html" class="sidebar-link"><span class="link-icon">👥</span> Members</a>
+          <a href="/admin/manage-rules.html" class="sidebar-link"><span class="link-icon">📜</span> Rules</a>
+          <a href="/admin/manage-home.html" class="sidebar-link"><span class="link-icon">🏠</span> Home Content</a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Other</div>
+          <a href="/" class="sidebar-link"><span class="link-icon">🌐</span> View Site</a>
+          <a href="#" onclick="auth.logout()" class="sidebar-link"><span class="link-icon">🚪</span> Logout</a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-user-avatar" id="adminAvatar">A</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name" id="adminName">Admin</div>
+            <div class="sidebar-user-role">Administrator</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+      <div class="admin-page-header">
+        <h1>📅 <span class="gradient-text">Manage Events</span></h1>
+        <p>Add, edit or remove department events.</p>
+        <div class="header-actions">
+          <button class="btn btn-primary" onclick="openEventModal()">+ Add Event</button>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3>All Events</h3>
+          <span class="text-muted" id="eventCount"></span>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Event Name</th>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="eventsTableBody">
+              <tr><td colspan="5"><div class="loading-spinner"><div class="spinner"></div></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Event Modal -->
+  <div class="modal-overlay" id="eventModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="eventModalTitle">Add Event</h3>
+        <button class="modal-close" onclick="closeModal('eventModal')">&times;</button>
+      </div>
+      <form id="eventForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="eventTitle">Event Name</label>
+            <input type="text" id="eventTitle" class="form-input" placeholder="Event name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="eventDate">Event Date</label>
+            <input type="date" id="eventDate" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="eventDescription">Description</label>
+            <textarea id="eventDescription" class="form-textarea" placeholder="Event description" rows="4"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="eventImage">Image</label>
+            <input type="file" id="eventImage" class="form-input" accept="image/*">
+            <div class="image-preview" id="eventImagePreview"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('eventModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="eventFormBtn">Add Event</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin/admin-common.js"></script>
+  <script src="../js/admin/manage-events.js"></script>
+</body>
+</html>

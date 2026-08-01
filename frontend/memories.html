@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hothlali Department Memories - Photos and videos from our best moments.">
+  <title>Memories | Hothlali Department</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-logo">
+        <span class="logo-icon">🔥</span>
+        <span class="logo-text">Hothlali</span>
+      </a>
+      <ul class="navbar-nav" id="navMenu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="memories.html" class="active">Memories</a></li>
+        <li><a href="members.html">Members</a></li>
+        <li><a href="rules.html">Rules</a></li>
+        <div class="mobile-actions"></div>
+      </ul>
+      <div class="navbar-actions"></div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <h1>📸 <span class="gradient-text">Memories</span></h1>
+    <p>Relive the best moments from our journey together</p>
+  </div>
+
+  <section class="section">
+    <div class="section-container">
+      <div class="gallery-grid" id="memoriesList">
+        <div class="loading-spinner" style="grid-column: 1 / -1;">
+          <div class="spinner"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-content">
+      <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+      <div id="lightboxMedia"></div>
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">🔥 Hothlali Department</div>
+      <p>Made with ❤️ by H-5 Students of LNJPIT College</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="events.html">Events</a>
+        <a href="memories.html">Memories</a>
+        <a href="members.html">Members</a>
+        <a href="rules.html">Rules</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/memories.js"></script>
+</body>
+</html>

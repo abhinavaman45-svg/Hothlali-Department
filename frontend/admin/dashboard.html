@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hothlali Department Admin Dashboard.">
+  <title>Admin Dashboard | Hothlali Department</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="/admin/dashboard.html" class="logo">🔥 Hothlali</a>
+        <div class="logo-sub">Admin Panel</div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Main</div>
+          <a href="/admin/dashboard.html" class="sidebar-link active"><span class="link-icon">📊</span> Dashboard</a>
+          <a href="/admin/manage-requests.html" class="sidebar-link">
+            <span class="link-icon">📥</span> Requests
+            <span class="link-badge" id="pendingBadge" style="display: none;">0</span>
+          </a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Content</div>
+          <a href="/admin/manage-events.html" class="sidebar-link"><span class="link-icon">📅</span> Events</a>
+          <a href="/admin/manage-memories.html" class="sidebar-link"><span class="link-icon">📸</span> Memories</a>
+          <a href="/admin/manage-members.html" class="sidebar-link"><span class="link-icon">👥</span> Members</a>
+          <a href="/admin/manage-rules.html" class="sidebar-link"><span class="link-icon">📜</span> Rules</a>
+          <a href="/admin/manage-home.html" class="sidebar-link"><span class="link-icon">🏠</span> Home Content</a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Other</div>
+          <a href="/" class="sidebar-link"><span class="link-icon">🌐</span> View Site</a>
+          <a href="#" onclick="auth.logout()" class="sidebar-link"><span class="link-icon">🚪</span> Logout</a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-user-avatar" id="adminAvatar">A</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name" id="adminName">Admin</div>
+            <div class="sidebar-user-role">Administrator</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+      <div class="admin-page-header">
+        <h1>Welcome back, <span class="gradient-text" id="welcomeName">Admin</span> 👋</h1>
+        <p>Manage your department content from one place.</p>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid" style="margin-bottom: var(--space-2xl);">
+        <div class="stat-card">
+          <div class="stat-icon">📥</div>
+          <div class="stat-value" id="statRequests">0</div>
+          <div class="stat-label">Pending Requests</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">👥</div>
+          <div class="stat-value" id="statMembers">0</div>
+          <div class="stat-label">Members</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📅</div>
+          <div class="stat-value" id="statEvents">0</div>
+          <div class="stat-label">Events</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📸</div>
+          <div class="stat-value" id="statMemories">0</div>
+          <div class="stat-label">Memories</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📜</div>
+          <div class="stat-value" id="statRules">0</div>
+          <div class="stat-label">Rules</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🏠</div>
+          <div class="stat-value" id="statHome">0</div>
+          <div class="stat-label">Home Sections</div>
+        </div>
+      </div>
+
+      <!-- Recent Registration Requests -->
+      <div class="admin-card" style="margin-bottom: var(--space-xl);">
+        <div class="admin-card-header">
+          <h3>📥 Recent Registration Requests</h3>
+          <a href="/admin/manage-requests.html" class="btn btn-secondary btn-sm">View All</a>
+        </div>
+        <div class="admin-card-body" id="recentRequests">
+          <div class="loading-spinner"><div class="spinner"></div></div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3>⚡ Quick Actions</h3>
+        </div>
+        <div class="admin-card-body">
+          <div class="quick-actions">
+            <a href="/admin/manage-events.html" class="quick-action-card">
+              <span class="quick-action-icon">📅</span>
+              <span>Add Event</span>
+            </a>
+            <a href="/admin/manage-memories.html" class="quick-action-card">
+              <span class="quick-action-icon">📸</span>
+              <span>Upload Memory</span>
+            </a>
+            <a href="/admin/manage-members.html" class="quick-action-card">
+              <span class="quick-action-icon">👥</span>
+              <span>Add Member</span>
+            </a>
+            <a href="/admin/manage-rules.html" class="quick-action-card">
+              <span class="quick-action-icon">📜</span>
+              <span>Add Rule</span>
+            </a>
+            <a href="/admin/manage-home.html" class="quick-action-card">
+              <span class="quick-action-icon">🏠</span>
+              <span>Edit Home</span>
+            </a>
+            <a href="/admin/manage-requests.html" class="quick-action-card">
+              <span class="quick-action-icon">📥</span>
+              <span>Review Requests</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin/admin-common.js"></script>
+  <script src="../js/admin/dashboard.js"></script>
+</body>
+</html>

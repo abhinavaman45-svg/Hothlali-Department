@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Member Dashboard - Hothlali Department.">
+  <title>Member Dashboard | Hothlali Department</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-container">
+      <a href="/" class="navbar-logo">
+        <span class="logo-icon">🔥</span>
+        <span class="logo-text">Hothlali</span>
+      </a>
+      <ul class="navbar-nav" id="navMenu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/events.html">Events</a></li>
+        <li><a href="/memories.html">Memories</a></li>
+        <li><a href="/members.html">Members</a></li>
+        <li><a href="/rules.html">Rules</a></li>
+        <div class="mobile-actions"></div>
+      </ul>
+      <div class="navbar-actions"></div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Welcome Banner -->
+  <section class="hero" style="min-height: auto; padding: 140px var(--space-xl) var(--space-2xl);">
+    <div class="hero-shapes">
+      <div class="hero-shape"></div>
+      <div class="hero-shape"></div>
+      <div class="hero-shape"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        <span id="memberBadgeText">Member • Hothlali Department</span>
+      </div>
+      <h1>Welcome back, <span class="gradient-text" id="memberName">Member</span> 👋</h1>
+      <p class="hero-subtitle">Your dashboard for everything happening in the department.</p>
+    </div>
+  </section>
+
+  <!-- Profile Details -->
+  <section class="section" style="padding-top: 0;">
+    <div class="section-container">
+      <div class="admin-card" style="max-width: 720px; margin: 0 auto;">
+        <div class="admin-card-header">
+          <h3>👤 My Profile</h3>
+        </div>
+        <div class="admin-card-body">
+          <div class="profile-grid" id="profileGrid">
+            <div class="profile-item">
+              <div class="profile-label">Name</div>
+              <div class="profile-value" id="profileName">—</div>
+            </div>
+            <div class="profile-item">
+              <div class="profile-label">Room Number</div>
+              <div class="profile-value" id="profileRoom">—</div>
+            </div>
+            <div class="profile-item">
+              <div class="profile-label">Branch</div>
+              <div class="profile-value" id="profileBranch">—</div>
+            </div>
+            <div class="profile-item">
+              <div class="profile-label">Mobile Number</div>
+              <div class="profile-value" id="profileMobile">—</div>
+            </div>
+            <div class="profile-item">
+              <div class="profile-label">Status</div>
+              <div class="profile-value"><span class="badge badge-active" id="profileStatus">Active</span></div>
+            </div>
+            <div class="profile-item">
+              <div class="profile-label">Member Since</div>
+              <div class="profile-value" id="profileJoined">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Links -->
+  <section class="section" style="padding-top: 0;">
+    <div class="section-container">
+      <div class="section-header">
+        <h2>Explore the <span class="gradient-text">Department</span></h2>
+      </div>
+      <div class="quick-actions">
+        <a href="/events.html" class="quick-action-card">
+          <span class="quick-action-icon">📅</span>
+          <span>Events</span>
+        </a>
+        <a href="/memories.html" class="quick-action-card">
+          <span class="quick-action-icon">📸</span>
+          <span>Memories</span>
+        </a>
+        <a href="/members.html" class="quick-action-card">
+          <span class="quick-action-icon">👥</span>
+          <span>Members</span>
+        </a>
+        <a href="/rules.html" class="quick-action-card">
+          <span class="quick-action-icon">📜</span>
+          <span>Rules</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">🔥 Hothlali Department</div>
+      <p>Made with ❤️ by H-5 Students of LNJPIT College</p>
+    </div>
+  </footer>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/member/dashboard.js"></script>
+</body>
+</html>

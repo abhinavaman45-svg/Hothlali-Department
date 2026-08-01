@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage registration requests - Hothlali Department.">
+  <title>Registration Requests | Hothlali Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="/admin/dashboard.html" class="logo">🔥 Hothlali</a>
+        <div class="logo-sub">Admin Panel</div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Main</div>
+          <a href="/admin/dashboard.html" class="sidebar-link"><span class="link-icon">📊</span> Dashboard</a>
+          <a href="/admin/manage-requests.html" class="sidebar-link active">
+            <span class="link-icon">📥</span> Requests
+            <span class="link-badge" id="pendingBadge" style="display: none;">0</span>
+          </a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Content</div>
+          <a href="/admin/manage-events.html" class="sidebar-link"><span class="link-icon">📅</span> Events</a>
+          <a href="/admin/manage-memories.html" class="sidebar-link"><span class="link-icon">📸</span> Memories</a>
+          <a href="/admin/manage-members.html" class="sidebar-link"><span class="link-icon">👥</span> Members</a>
+          <a href="/admin/manage-rules.html" class="sidebar-link"><span class="link-icon">📜</span> Rules</a>
+          <a href="/admin/manage-home.html" class="sidebar-link"><span class="link-icon">🏠</span> Home Content</a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Other</div>
+          <a href="/" class="sidebar-link"><span class="link-icon">🌐</span> View Site</a>
+          <a href="#" onclick="auth.logout()" class="sidebar-link"><span class="link-icon">🚪</span> Logout</a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-user-avatar" id="adminAvatar">A</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name" id="adminName">Admin</div>
+            <div class="sidebar-user-role">Administrator</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+      <div class="admin-page-header">
+        <h1>📥 <span class="gradient-text">Registration Requests</span></h1>
+        <p>Approve or reject new member join requests.</p>
+        <div class="filter-tabs" id="requestTabs">
+          <button class="filter-tab active" data-status="pending">Pending</button>
+          <button class="filter-tab" data-status="approved">Approved</button>
+          <button class="filter-tab" data-status="rejected">Rejected</button>
+          <button class="filter-tab" data-status="">All</button>
+        </div>
+      </div>
+
+      <div id="requestsList">
+        <div class="loading-spinner"><div class="spinner"></div></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin/admin-common.js"></script>
+  <script src="../js/admin/manage-requests.js"></script>
+</body>
+</html>
